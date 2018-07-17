@@ -20,11 +20,11 @@ The frames described below are all children of the main ``body`` frame defined [
 
 For all TF frames: `Z` is pointing 'out of the body' or, by default up; `X` is pointing toward the natural limb direction or, by default, forward:
 
-![body_frames](https://git.brl.ac.uk/uploads/echos/ros4hri/667fde3241/body_frames.png)
+![body_frames](/uploads/b2a3ec38972dae66db0eba0dec5d6786/body_frames.png)
 
 `/head`: placed on the sellion.
 
-![body_frames_labels](https://git.brl.ac.uk/uploads/echos/ros4hri/0b56ab11e9/body_frames_labels.png)
+![body_frames_labels](/uploads/40edf37e269df228ddeb6055136c24df/body_frames_labels.png)
 
 :speech_balloon: what about a `/torso` frame? the kinect/OpenNI provide it, but not openpose...
 
@@ -52,11 +52,11 @@ Relevant projects/literature
 
 - Kinect skeleton points:
 
-![kinect-skeleton](https://git.brl.ac.uk/uploads/echos/ros4hri/9e022ea678/kinect-skeleton.png)
+![kinect-skeleton](/uploads/c68d9f036949675fcebeab64dfd93205/kinect-skeleton.png)
 
 - Openpose skeletons:
 
-![keypoints_pose_openpose](https://git.brl.ac.uk/uploads/echos/ros4hri/e4c3a03634/keypoints_pose_openpose.png)
+![keypoints_pose_openpose](/uploads/c9d65dabf9e90400682ef9e224537a63/keypoints_pose_openpose.png)
 
 - `openni_tracker`  publishes the following TF frames:
  * `/head`
