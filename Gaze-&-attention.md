@@ -1,5 +1,3 @@
-Gaze, attention
-===============
 
 *Sub-domain leaders*: Greg, Severin
 
