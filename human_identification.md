@@ -39,17 +39,9 @@ Question:
 - face/body matching?
 - when/where/how do we create new 'known humans'?
 
-Related work
-------------
 
-The Care-o-bot project developed a completed pipeline for face detection and face recognition, documented here: http://wiki.ros.org/cob_people_detection#Detailed_Documentation
-
-Illustration of their pipeline, taken from the ROS wiki:
-
-![people_detection_scheme](https://git.brl.ac.uk/uploads/echos/ros4hri/ece533d766/people_detection_scheme.png)
-
-Proposed pipeline
------------------
+Pipeline flow
+-------------
 
 ```mermaid
 graph LR
