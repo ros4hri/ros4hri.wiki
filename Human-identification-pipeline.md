@@ -1,5 +1,5 @@
 
-**This page is tightly related to the [Human representation](agent) page. Check that one first.**
+**This page is tightly related to the [Human representation](Human-representation) page. Check that one first.**
 
 Requirements:
 
