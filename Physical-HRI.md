@@ -1,5 +1,3 @@
-Physical HRI
-============
 
 *Sub-domain leaders: Alex*
 
