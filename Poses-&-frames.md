@@ -1,5 +1,3 @@
-Postures, gestures
-==================
 
 *Sub-domain leaders*: Paul, Greg, Severin
 
