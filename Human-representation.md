@@ -21,14 +21,14 @@ The **face identifier** is a (guaranteed) unique ID that identifies a detected f
 
 There is a one-to-one relationship between this face ID and the estimated 6D pose of the head, represented as a ROS TF frame named ``face_<faceID>`` (cf below for details regarding the face frame conventions).
 
-Importantly, **this ID is not persistent**: once a face is lost, its ID is not valid nor meaningful any more. The face detection module has to be reset to `NULL` the face ID in the `humans_server` database as soon as it has lost track of it.
+Importantly, **this ID is not persistent**: once a face is lost, its ID is not valid nor meaningful any more. The face detection module has to set to `NULL` the face ID in the `humans_server` database as soon as it has lost track of it.
 
 Body identifier
 ---------------
 
 The **body identifier** is similar to the face ID, but for a person's skeleton. It is normally created by the skeleton tracker upon detection of a skeleton. 
 
-Like the face ID, **the body ID is not persistent**, and is valid only as long as the specific skeleton is tracked by skeleton tracker which originally detected it. The skeleton tracking module has to be reset to `NULL` the body ID in the `humans_server` database as soon as it has lost track of it.
+Like the face ID, **the body ID is not persistent**, and is valid only as long as the specific skeleton is tracked by skeleton tracker which originally detected it. The skeleton tracking module has to set to `NULL` the body ID in the `humans_server` database as soon as it has lost track of it.
 
 The corresponding TF frame is ``body_<bodyID>``  (cf below for details regarding the body frame conventions).
 
