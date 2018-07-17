@@ -12,7 +12,7 @@ References
 TF frames
 ---------
 
-The frames described below are all children of the main ``body`` frame defined [here](https://git.brl.ac.uk/echos/ros4hri/wikis/agent#frame-conventions).
+The frames described below are all children of the main ``body`` frame defined [here](Human-representation#frame-conventions).
 
 :speech_balloon: early proposal! to be discussed! See below for existing coordinates systems like Kinect.
 
