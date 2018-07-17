@@ -1,3 +1,14 @@
+Related work
+============
+
+- https://github.com/wg-perception/people and the related [message definitions](https://github.com/wg-perception/people/tree/indigo-devel/people_msgs/msg)
+
+- https://github.com/ipa320/cob_people_perception
+
+Those 2 projects are relatively old, and essentially unmaintained.
+
+Our approach
+============
 
 To accommodate existing tools and technique used to detect and recognise humans, the representation of a person is build on a combination of 3 unique identifiers (UUIDs): a **face identifier**, a **body identifier** and a **person identifier**.
 
@@ -76,60 +87,12 @@ These conventions follow the [REP 103 - Standard Units of Measure and Coordinate
 - The other skeleton points published as TF frames must be parented to the root ``body_<bodyID>`` frame, and all be suffixed with the same ``_<bodyID>``. Refer to [Poses & Frames](Poses & Frames) for the recommended naming scheme of body joints.
 - if the skeleton tracker provide an estimate of the head pose, it might publish a frame named ``head_<bodyID>``. *It is the joint responsibility of the face tracker and skeleton tracker to ensure that ``face_<faceID>`` and ``head_<bodyID>`` are consistent with each other*.
 
-Serialization
--------------
+Detection, identification
+=========================
 
-### Related work
+See the [human identification pipeline](Human-identification-pipeline) page.
 
+ROS API
+=======
 
-- https://github.com/wg-perception/people and the related [message definitions](https://github.com/wg-perception/people/tree/indigo-devel/people_msgs/msg)
-
-- https://github.com/ipa320/cob_people_perception
-
-Those 2 projects are relatively old, and essentially unmaintained.
-
-### agent.msg
-
-Attempt to define a high-level agent type:
-
-```
-# This message contains mostly static data, intended to be updated at low frequency
-
-Header header # the frame_id of the header must match the agent described in this message
-
-uint8 UNDEFINED=0
-
-string agent_id # unique ID, that typically persists over interactions - for instance, internal face recognition ID
-
-# matching of agent_ids with their TF frames (when agents are detected!) is done as a separate process?
-# or use Agent (agent not seen) or AgentStamped (agent seen and localised)
-
-string name
-
-# demographics
-uint8 age
-float32 age_confidence
-
-uint8 FEMALE=1
-uint8 MALE=2
-# do we need a 3rd (undefined) gender?
-uint8 gender
-float32 gender_confidence
-
-string native_language # using std ISO codes like EN_gb or "unknown"
-
-# other demographics? (ethnicity/social background/...)
-
-uint8 ROBOT=1
-uint8 HUMAN=2
-uint8 OTHER=3
-uint8 type # one of the types above
-
-# Roles? check in the literature
-uint8 role
-
-
-```
-
-
-
+Instances of persons can be serialized using the [`Person.msg`](https://caidin.brl.ac.uk/ROS4HRI/hri_msgs/blob/master/msg/Person.msg) ROS message definition.
