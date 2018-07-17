@@ -46,7 +46,7 @@ Specifically:
 - when a body ID is defined (ie the skeleton is being tracked), the ``person_<personID>`` frame must be collocated with the skeleton frame the closest to the head.
 - if both the face and body IDs are defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
 
-If neither the face nor the skeleton are tracked, the ``person_<agentID>`` frame might be located to the last known position of the human, or removed altogether if no meaningful estimate of the human location is available. 
+If neither the face nor the skeleton are tracked, the ``person_<personID>`` frame might be located to the last known position of the human, or removed altogether if no meaningful estimate of the human location is available. 
 
 Interactions between the different identifiers
 ----------------------------------------------
