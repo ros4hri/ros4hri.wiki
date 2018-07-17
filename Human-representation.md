@@ -60,6 +60,10 @@ id=str(uuid.uuid4())[:5] # for a 5 char long ID
 
 Note that using people's names as identifier is possible, but not generally recommended as collisions are likely.
 
+> :warning: The string ``NULL`` is the only reserved identifier.
+> It is used to reset to null the face id and body id when trackers loose the face/body.
+
+
 Interactions between the different identifiers
 ----------------------------------------------
 
