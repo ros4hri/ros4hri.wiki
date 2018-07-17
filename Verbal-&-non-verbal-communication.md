@@ -1,5 +1,3 @@
-Verbal/non-verbal communication
-===============================
 
 *Sub-domain leaders*: Manuel, Kem
 
