@@ -1,5 +1,3 @@
-Human representation
-====================
 
 To accommodate existing tools and technique used to detect and recognise humans, the representation of a person is build on a combination of 3 unique identifiers (UUIDs): a **face identifier**, a **body identifier** and an **agent identifier**.
 
