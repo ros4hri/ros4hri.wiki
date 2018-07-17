@@ -1,41 +1,26 @@
 
 **This page is tightly related to the [Human representation](Human-representation) page. Check that one first.**
 
-Requirements:
+Requirements
+============
 
-- track humans as soon as detected
-- match tracked humans to known ones as soon as possible
+- track humans as soon as a face/a skeleton is detected
+- when recognised, associated known humans to their face/skeleton
+- make it possible to represent both visible persons and persons that are known but not (yet/anymore) visible
 
-Sources:
+Inputs to the pipeline
+======================
 
-- head pose estimation: `/tf` 6D face location
-- face recognition: `UUID` + confidence + own database of recognised faces?
-- multi-model human recognition: `UUID` + confidence
-- skeleton tracker: set of `/tf` frames
-- database of known humans: `human database`
+| Type                          | Typical ROS datatype                          | Example of application                                                            |
+|-------------------------------|-----------------------------------------------|-----------------------------------------------------------------------------------|
+| Face detection                | ROI                                           | OpenCV's Viola-Jones implementation, ``dlib``                                     |
+| 6D head pose estimation       | ``tf`` frame                                  | ``OpenFace``, ``gazr``                                                            |
+| Face recognition              | unique identifier + confidence                | OpenCV's EigenFaces/FischerFaces                                                  |
+| Multi-modal human recognition | unique identifier                             |                                                                                   |
+| Skeleton tracker              | set of ``tf`` frames                          | Kinect skeleton tracker, OpenNI NiTE tracker, ``OpenPose`` (primarily 2D, though) |
+| Action units                  | Array of scalars                              | ``OpenFace``                                                                      |
+| Emotions                      | Array of scalars (depending on emotion model) |                                                                                   |
 
-How to recognise humans?
-
-- face reco, of course, but...
-- physical features
-- tone of voice
-- clothing (colors, etc)
-- locations (office...)
-- sound source localisation
-- ...
-
-
-
-Matching state:
-
-- `NEW` (detected human, not yet identified)
-- `CANDIDATE` (potential match, not 100%)
-- `KNOWN` (matched for sure)
-
-Question:
-
-- face/body matching?
-- when/where/how do we create new 'known humans'?
 
 
 Pipeline overview
@@ -109,4 +94,16 @@ Related work
 
 ![people_detection_scheme](/uploads/237bde8506ce3bbf3484f38a95e7ca6f/people_detection_scheme.png)
 
-This pipeline focuses on head detection (using RGB + depth)
+This pipeline focuses on head detection (using RGB + depth), face tracking, and face recognition (using OpenCV's EigenFaces/FischerFaces)
+
+
+Approaches to human recognition
+-------------------------------
+
+- face reco
+- physical features
+- tone of voice
+- clothing (colors, etc)
+- locations (office...)
+- sound source localisation (tools like ``HARK``)
+- ...
