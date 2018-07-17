@@ -1,5 +1,3 @@
-Human detection/reconition/identification pipeline
-==================================================
 
 **This page is tightly related to the [Human representation](agent) page. Check that one first.**
 
