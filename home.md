@@ -48,7 +48,6 @@ The work is split by sub-domains:
 1. [Teleoperation](teleoperation)
 1. [Human postures](poses-&-frames), [gestures, action recognition](action-recognition)
 1. [Speech, Dialogue, Non-verbal communication](Verbal-&-non-verbal-communication)
-1. [Face analysis](face-analysis) and in particular, [Emotions](emotions)
-1. [Gaze, Attention](gaze-&-attention)
+1. [Face analysis](face-analysis) and in particular, [Emotions](emotions) and [Gaze & Attention](gaze-&-attention)
 
 
