@@ -1,7 +1,6 @@
-Facial expressions
-==================
 
-*Sub-domain leaders*: Kem. Severin
+
+*Sub-domain leaders*: Kem, Severin
 
 Relevant projects/literature
 ----------------------------
