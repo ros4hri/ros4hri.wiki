@@ -48,6 +48,18 @@ Specifically:
 
 If neither the face nor the skeleton are tracked, the ``person_<personID>`` frame might be located to the last known position of the human, or removed altogether if no meaningful estimate of the human location is available. 
 
+Identifier syntax
+-----------------
+
+Identifiers can be arbitrary, as long as they are unique. It is also recommended to keep them short to avoid clutter. One reasonably simple way of generating random IDs with few collision is:
+
+```python
+import uuid
+id=str(uuid.uuid4())[:5] # for a 5 char long ID
+```
+
+Note that using people's names as identifier is possible, but not generally recommended as collisions are likely.
+
 Interactions between the different identifiers
 ----------------------------------------------
 
