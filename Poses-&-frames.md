@@ -56,6 +56,10 @@ Relevant projects/literature
 
 ![keypoints_pose_openpose](/uploads/c9d65dabf9e90400682ef9e224537a63/keypoints_pose_openpose.png)
 
+- [Orrbec body tracker](https://orbbec3d.com/bodytracking-sdk/) (based on OpenNI):
+
+![orbbec](/uploads/0161c0fef23b042b6a24b4c29f54a3e0/orbbec.png)
+
 - `openni_tracker`  publishes the following TF frames:
  * `/head`
  * `/neck`
