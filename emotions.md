@@ -1,7 +1,7 @@
 Facial expressions
 ==================
 
-- related to [facial-landmarks]
+- related to [face analysis](face-analysis)
 - includes emotions
 
 *Sub-domain leaders*: ?
