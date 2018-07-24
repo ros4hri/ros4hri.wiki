@@ -31,7 +31,7 @@ Pipeline overview
 ```mermaid
 graph TD
 
-face_reco[face reco]
+face_reco[person identification]
 pose_estim[face detection<br/>+ pose estimation]
 C[facial landmarks]
 D[emotions reco]
