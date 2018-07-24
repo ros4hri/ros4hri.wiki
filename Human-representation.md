@@ -108,9 +108,9 @@ We can distinguish four cases:
 1. The person has not yet been identified, no ``personID`` has been assigned yet. In that case, no TF frame is published. In other words, **the TF frame ``person_<personID>`` can only exist once the person has been recognised**.
 
 1. The human is currently being tracked (ie ``personID`` is set, and at least one of ``faceID`` or ``bodyID`` is set). In this case, ``Person.location_known_confidence`` MUST be set to 1 and:
-- when a face ID is also defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
-- when a body ID is defined (ie the skeleton is being tracked), the ``person_<personID>`` frame must be collocated with the skeleton frame the closest to the head.
-- if both the face and body IDs are defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
+ - when a face ID is also defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
+ - when a body ID is defined (ie the skeleton is being tracked), the ``person_<personID>`` frame must be collocated with the skeleton frame the closest to the head.
+ - if both the face and body IDs are defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
 
 1. The human is not seen, but has been previously seen. In this case, ``Person.location_known_confidence`` MUST be set to a value ``< 1`` and a ``person_<personID>`` TF frame MUST be published **as long as ``Person.location_known_confidence > 0``**. Simple implementations might choose to set ``Person.location_known_confidence >= 0.5`` as soon as the person is not actively seen anymore, continuously broadcast the last known location. More advanced implementations might slowly decrease ``Person.location_known_confidence`` over time to represent the fact that the human might have walked away, for instance.
 
