@@ -8,8 +8,8 @@ Requirements
 - when recognised, associated known humans to their face/skeleton
 - make it possible to represent both visible persons and persons that are known but not (yet/anymore) visible
 
-Inputs to the pipeline
-======================
+Relevant inputs/outputs
+=======================
 
 | Type                          | Typical ROS datatype                          | Example of application                                                            |
 |-------------------------------|-----------------------------------------------|-----------------------------------------------------------------------------------|
