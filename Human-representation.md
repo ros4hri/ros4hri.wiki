@@ -80,7 +80,7 @@ The following table presents examples of the various possible combination of ide
 |  Ø      |  Ø      | `#b3da`  | `#b3da` is another human, considered by the robot as different to `#9d8a`.                                                                                                                                                                                                               |
 |  Ø      |  Ø      |  Ø       | This is not permitted: a human record whose three identifiers are empty is automatically deleted. Consequently, deleting (ie, forgetting) a human can be achieved by setting to `NULL` the 3 identifiers.                                                                                |
 
-Note that *the same `{face,body,person}_ID` MAY NOT appear more than once` in the database.
+Note that **the same `{face,body,person}_ID` MAY NOT appear more than once** in the database.
 
 Frame conventions
 -----------------
