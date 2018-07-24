@@ -41,12 +41,7 @@ This ID is meant to be **persistent** so that the robot can recognise people acr
 
 When meaningful, a TF frame must be associated to the agent ID, named ``person_<personID>``. Due to the importance of the head in human-robot interaction, the ``person_<personID>`` frame is expected to be placed as close as possible to the head of the human.
 
-Specifically:
-- when a face ID is also defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
-- when a body ID is defined (ie the skeleton is being tracked), the ``person_<personID>`` frame must be collocated with the skeleton frame the closest to the head.
-- if both the face and body IDs are defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
-
-If neither the face nor the skeleton are tracked, the ``person_<personID>`` frame might be located to the last known position of the human, or removed altogether if no meaningful estimate of the human location is available. 
+If neither the face nor the skeleton are tracked, the ``person_<personID>`` frame might be located to the last known position of the human, or removed altogether if no meaningful estimate of the human location is available. See below for details regarding the ``person_<personID>`` frame.
 
 Identifier syntax
 -----------------
@@ -90,6 +85,7 @@ These conventions follow the [REP 103 - Standard Units of Measure and Coordinate
 ### Face frame
 
 - Head pose estimation modules are requested to publish head 6D pose as a TF frame named ``face_<faceID>`` where ``<faceID>`` stands for the unique face identifier.
+- the parent of this frame is the sensor frame used to estimate the face pose.
 - The origin of the frame must be the sellion (defined as the deepest midline point of the angle formed between the nose and forehead. It can generally be approximated to the mid point of line connecting the two eyes).
 - The `x` axis is expected to point forward (ie, out of the face), the `z` axis is expected to point toward the scalp (ie, up when the person is standing vertically).
 - Any other facial landmark published as a TF frame must be parented to the head TF frame. It should be suffixed with the same ``_<faceID>``.
@@ -98,9 +94,27 @@ These conventions follow the [REP 103 - Standard Units of Measure and Coordinate
 
 - The body frame is named ``body_<bodyID>`` where ``<bodyID>`` stands for the unique skeleton identifier.
 - The origin of the frame is located at the mid point of the line connecting the hips.
+- the parent of this frame is the sensor frame used to estimate the body pose.
 - The `x` axis is expected to point forward (ie, out of the body), the `z` axis is expected to point toward the head (ie, up when the person is standing vertically).
 - The other skeleton points published as TF frames must be parented to the root ``body_<bodyID>`` frame, and all be suffixed with the same ``_<bodyID>``. Refer to [Poses & Frames](Poses & Frames) for the recommended naming scheme of body joints.
 - if the skeleton tracker provide an estimate of the head pose, it might publish a frame named ``head_<bodyID>``. *It is the joint responsibility of the face tracker and skeleton tracker to ensure that ``face_<faceID>`` and ``head_<bodyID>`` are consistent with each other*.
+
+### Person frame
+
+The ``person_<personID>`` frame has a slightly more complex semantic and must be interpreted in conjunction with the ``Person.location_known_confidence`` value (cf ROS API below).
+
+We can distinguish four cases:
+
+1. The person has not yet been identified, no ``personID`` has been assigned yet. In that case, no TF frame is published. In other words, **the TF frame ``person_<personID>`` can only exist once the person has been recognised**.
+
+1. The human is currently being tracked (ie ``personID`` is set, and at least one of ``faceID`` or ``bodyID`` is set). In this case, ``Person.location_known_confidence`` MUST be set to 1 and:
+- when a face ID is also defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
+- when a body ID is defined (ie the skeleton is being tracked), the ``person_<personID>`` frame must be collocated with the skeleton frame the closest to the head.
+- if both the face and body IDs are defined, the ``person_<personID>`` frame must be collocated with the ``face_<faceID>`` frame.
+
+1. The human is not seen, but has been previously seen. In this case, ``Person.location_known_confidence`` MUST be set to a value ``< 1`` and a ``person_<personID>`` TF frame MUST be published **as long as ``Person.location_known_confidence > 0``**. Simple implementations might choose to set ``Person.location_known_confidence >= 0.5`` as soon as the person is not actively seen anymore, continuously broadcast the last known location. More advanced implementations might slowly decrease ``Person.location_known_confidence`` over time to represent the fact that the human might have walked away, for instance.
+
+1. The human is known, but has never been seem before. In this case, ``Person.location_known_confidence`` MUST be set to ``0``, and no TF frame should be broadcast.
 
 Detection, identification
 =========================
