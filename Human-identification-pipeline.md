@@ -30,7 +30,6 @@ Pipeline overview
 
 ```mermaid
 graph TD
-graph TD
 
 face_reco[face reco]
 pose_estim[face detection<br/>+ pose estimation]
