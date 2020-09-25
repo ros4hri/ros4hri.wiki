@@ -8,7 +8,7 @@ Dependencies
 
 ### ROS Melodic + ROS Python 3
 
-If not already install, install ROS Melodic [following these instructions](http://wiki.ros.org/Installation/Ubuntu).
+If not already installed, install ROS Melodic [following the official instructions](http://wiki.ros.org/Installation/Ubuntu).
 
 
 Configure ROS for Python3 development: OpenVINO requires Python3 and we need to compile some nodes with Python3 support.
