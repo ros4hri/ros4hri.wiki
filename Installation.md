@@ -11,9 +11,29 @@ Dependencies
 If not already install, install ROS Melodic [following these instructions](http://wiki.ros.org/Installation/Ubuntu).
 
 
-Configure ROS for Python3 development: OpenVINO requires Python3 and we need to compile some nodes with Python3 support. Simply install `catkin` for Python3:
+Configure ROS for Python3 development: OpenVINO requires Python3 and we need to compile some nodes with Python3 support.
+
+- install `catkin` for Python3:
 ```
 $ sudo pip3 install rospkg catkin_pkg
+```
+
+- we need to recompile `cv_bridge` to work with Python3:
+
+```
+$ cd ~ && mkdir dev && mkdir src && cd src
+$ git clone https://github.com/ros-perception/vision_opencv.git
+$ cd vision_opencv/cv_bridge
+$ mkdir build && cd build
+$ cmake -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPYTHON_INCLUDE_DIR=/usr/include/python3.6m -DPYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/dev ..
+$ make && make install
+```
+
+Then, add the following two lines to your `.bashrc`:
+
+```
+source $HOME/dev/setup.bash
+export PYTHONPATH=$HOME/dev/lib/python3/dist-packages:$PYTHONPATH
 ```
 
 ### OpenVINO
