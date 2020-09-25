@@ -58,7 +58,7 @@ ROS4HRI requires the following OpenZoo models:
 - emotion recognition
 - 3d pose estimation
 
-To download them (as well as their depedent models):
+To download them (as well as their depedent models). They will be stored in `$HOME/openvino_models` (this is the default location suggested by OpenVINO, and the location where the ROS nodes expect them to be. If you change it, you will need to adjust accordingly the various launch files).
 
 ```
 $ cd /opt/intel/openvino/deployment_tools/open_model_zoo/tools/downloader
