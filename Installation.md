@@ -19,7 +19,7 @@ Follow the steps [here](https://docs.openvinotoolkit.org/2020.4/openvino_docs_in
 - don't forget to modify your `.bashrc` to source the OpenVINO variables
 - OpenVINO suggests by default to install an Intel-optimized version of OpenCV. *Do it* as Ubuntu 18.04 comes with OpenCV 3.2 (used by ROS melodic), but OpenFACE requires a more recent version of OpenCV.
 
-As such, your system will need 2 versions of OpenCV: the system-provided OpenCV3.2 (used by ROS), and OpenCV4.2, installed by OpenVINO, and used by OpenVINO and OpenFace.
+As such, your system will need 2 versions of OpenCV: the system-provided OpenCV3.2 (used by ROS), and OpenCV4.2, installed by OpenVINO, and used by OpenVINO and OpenFace. That custom opencv can be found in `/opt/intel/openvino/opencv`.
 
 ### OpenVINO models
 
