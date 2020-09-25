@@ -37,6 +37,13 @@ $ cd /opt/intel/openvino/deployment_tools/open_model_zoo/tools/downloader
 $ ./downloader.py --name human-pose-estimation-0001,human-pose-estimation-3d-0001,head-pose-estimation-adas-0001,face-detection-adas-0001,age-gender-recognition-retail-0013,emotions-recognition-retail-0003,person-detection-retail-0013,person-reidentification-retail-0270 -o ~/openvino_models/
 ```
 
+Some models need to be converted to OpenVINO IR:
+
+```
+$ python3 -mpip install --user -r ./requirements-pytorch.in
+$ ./converter.py --name human-pose-estimation-3d-0001 -d ~/openvino_models/
+```
+
 ### Check OpenVINO works
 
 To check OpenVINO is correctly installed, you can run one of their demo. In a new terminal (to make sure the OpenVINO env variable are sourced), run:
