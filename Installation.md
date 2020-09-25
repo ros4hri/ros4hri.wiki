@@ -6,9 +6,15 @@ Tested on Ubuntu 18.04. Some dependencies (like OpenVINO) do not yet support Ubu
 Dependencies
 ------------
 
-### ROS Melodic
+### ROS Melodic + ROS Python 3
 
 If not already install, install ROS Melodic [following these instructions](http://wiki.ros.org/Installation/Ubuntu).
+
+
+Configure ROS for Python3 development: OpenVINO requires Python3 and we need to compile some nodes with Python3 support. Simply install `catkin` for Python3:
+```
+$ sudo pip3 install rospkg catkin_pkg
+```
 
 ### OpenVINO
 
