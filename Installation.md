@@ -12,9 +12,13 @@ If not already install, install ROS Melodic [following these instructions](http:
 
 ### OpenVINO
 
-Tested with OpenVINO 2020.4, on Ubuntu 20.04
+Tested with OpenVINO 2020.4
 
 Follow the steps [here](https://docs.openvinotoolkit.org/2020.4/openvino_docs_install_guides_installing_openvino_linux.html)
+
+OpenVINO suggest to install an Intel-optimized version of OpenCV. *Do it* as Ubuntu 18.04 comes with OpenCV 3.2 (used by ROS melodic), but OpenFACE requires a more recent version of OpenCV.
+
+As such, your system will need 2 versions of OpenCV: the system-provided OpenCV3.2 (used by ROS), and OpenCV4.2, installed by OpenVINO, and used by OpenVINO and OpenFace.
 
 ### openFace
 
