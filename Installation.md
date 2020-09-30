@@ -110,22 +110,7 @@ $ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/dev .. && make && ma
 hri_skeletons
 -------------
 
-```
-$ cd ~/src
-$ git clone https://git.brl.ac.uk/ROS4HRI/hri_skeletons.git
-$ cd hri_skeletons
-$ mkdir build && cd build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/dev .. && make && make install
-```
-
-You can test this node by running:
-```
-rosrun hri_skeletons human_pose_estimation_3d.py image:=/usb_cam/image_raw _debug:=true _model:=/home/severin/openvino_models/public/human-pose-estimation-3d-0001/FP16/human-pose-estimation-3d-0001.xml
-```
-
-which should display something like that (debug mode = true):
-
-![Screenshot_from_2020-09-25_22-44-09](uploads/dd959478a1f8c2a7fed7c47a822ca7b5/Screenshot_from_2020-09-25_22-44-09.png)
+See the [hri_skeletons documentation](https://git.brl.ac.uk/ROS4HRI/hri_skeletons).
 
 
 Sensors
