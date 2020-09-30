@@ -99,13 +99,15 @@ hri_msgs
 
 Contains all the custom HRI messages required by the other nodes.
 
+You can clone it here:
+
 ```
-$ cd ~/src
 $ git clone https://git.brl.ac.uk/ROS4HRI/hri_msgs.git
-$ cd hri_msgs
-$ mkdir build && cd build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/dev .. && make && make install
 ```
+
+and install it as any standard ROS package.
+
+See [`hri_msgs` documentation](https://git.brl.ac.uk/ROS4HRI/hri_msgs/blob/master/README.md#installation) for details if needed.
 
 hri_skeletons
 -------------
