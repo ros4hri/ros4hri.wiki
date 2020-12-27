@@ -10,7 +10,7 @@ Relevant projects/literature
 Interfaces
 ----------
 
-- [hri_msgs/FacialLandmarks](https://git.brl.ac.uk/echos/hri_msgs/blob/master/msg/FacialLandmarks.msg): define (with naming) 70 facial landmarks
+- [hri_msgs/FacialLandmarks](https://github.com/ros4hri/hri_msgs/blob/master/msg/FacialLandmarks.msg): define (with naming) 70 facial landmarks
 
 
 Curated list of packages

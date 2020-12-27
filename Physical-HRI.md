@@ -20,7 +20,7 @@ Relevant projects/literature
 Interfaces
 ----------
 
-*Add here links to relevant message/service/action definitions. These must be created in the [hri_msgs](https://git.brl.ac.uk/echos/hri_msgs/tree/master) repo*
+*Add here links to relevant message/service/action definitions. These must be created in the [hri_msgs](https://github.com/ros4hri/hri_msgs/tree/master) repo*
 
 
 Curated list of packages

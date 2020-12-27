@@ -124,4 +124,4 @@ See the [human identification pipeline](Human-identification-pipeline) page.
 ROS API
 =======
 
-Instances of persons can be serialized using the [`Person.msg`](https://caidin.brl.ac.uk/ROS4HRI/hri_msgs/blob/master/msg/Person.msg) ROS message definition.
+Instances of persons can be serialized using the [`Person.msg`](https://github.com/ros4hri/hri_msgs/blob/master/msg/Person.msg) ROS message definition.

@@ -19,7 +19,7 @@ The work-in-progress document can [be found here](ROS-REP).
 
 **In short**: for each of the sub-domains listed hereafter, we essentially want to come up with:
 
-1. adequate messages to describe the data relevant to that domain. These messages are found in the [hri_msgs](https://caidin.brl.ac.uk/ROS4HRI/hri_msgs) repository.
+1. adequate messages to describe the data relevant to that domain. These messages are found in the [hri_msgs](https://github.com/ros4hri/hri_msgs) repository.
 1. a short list of software modules that provide and/or consume this data
 1. where needed, ROS wrappers for these modules
 

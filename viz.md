@@ -16,9 +16,9 @@ References
 
 - TF frames produced by `openni_ros`:
 
-![openni_ros](https://git.brl.ac.uk/uploads/echos/ros4hri/bb7ec282e6/openni_ros.jpg)
+![openni_ros](https://github.com/uploads/echos/ros4hri/bb7ec282e6/openni_ros.jpg)
 
 - Speech bubble in Choregraphe:
 
-![choregraphe-speech-bubble](https://git.brl.ac.uk/uploads/echos/ros4hri/34b5cde02c/choregraphe-speech-bubble.png)
+![choregraphe-speech-bubble](https://github.com/uploads/echos/ros4hri/34b5cde02c/choregraphe-speech-bubble.png)
 
